@@ -193,7 +193,7 @@ describe("slideLayout bodies", () => {
 	});
 
 	it("vote-evaluator asks for the timer's report only when the club runs a Timer (#367)", () => {
-		const lines = (hasTimer: boolean) => {
+		const layout = (hasTimer: boolean) => {
 			const l = slideLayout({
 				kind: "voteEvaluator",
 				names: ["Riyaz"],
@@ -202,16 +202,21 @@ describe("slideLayout bodies", () => {
 			});
 			if (l.chrome !== "content" || l.body.form !== "centered")
 				throw new Error("expected centered");
-			return l.body.lines.map((x) => x.text);
+			return { header: l.header, lines: l.body.lines.map((x) => x.text) };
 		};
-		expect(lines(true)).toEqual([
+		const withTimer = layout(true);
+		expect(withTimer.header).toBe("Vote for Best Evaluator");
+		expect(withTimer.lines).toEqual([
 			"Ask for timer’s report:",
 			"Please Vote for Best Evaluator:",
 			"Riyaz",
 		]);
 		// The run sheet drops the timer's-report clause the same way (#367); the
 		// vote itself still happens.
-		expect(lines(false)).toEqual(["Please Vote for Best Evaluator:", "Riyaz"]);
+		expect(layout(false).lines).toEqual([
+			"Please Vote for Best Evaluator:",
+			"Riyaz",
+		]);
 	});
 
 	describe("handoff layout (#363)", () => {

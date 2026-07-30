@@ -293,7 +293,7 @@ export function slideLayout(slide: Slide): SlideLayout {
 				head("Please Vote for Best Evaluator:"),
 				...slide.names.map(name),
 			);
-			return content("Speech Evaluation", { form: "centered", lines });
+			return content("Vote for Best Evaluator", { form: "centered", lines });
 		}
 		case "generalEvaluation":
 			// The header names the SEGMENT; this line names the ROLE giving it — the
